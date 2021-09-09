@@ -5,3 +5,21 @@ SQL-pohjaisissa tietokannoissa taulut liitetään toisiinsa relaatioiden avulla.
 Yksi-yhteen relaatio on sallittu, mutta tekee tietokannasta monimutkaisemman kuin olisi tarpeen. Seuraavassa kuvassa yksi-yhteen relaatio.
 
 ![Yksi-yhteen-relaatio](https://github.com/VerneriL/Tietokannat/blob/main/docs/pics/1_Yksi-yhteen-liitos.png)
+
+Relaatio poistetaan ja sijoitetaan viiteavaintaulun sarakkeet perusavaintauluun.
+
+![Purettu yksi-yhteen-liitos](https://github.com/VerneriL/Tietokannat/blob/main/docs/pics/2_Liitos_purettu.png)
+
+> _Yhdellä asiakkaalla on yksi y-tunnus_
+
+## Yksi-moneen
+Tämä on relaatio, jota tavoitellaan. Esimerkiksi asiakkaalla on monta yhteyshenkiöä. Yhteyshenkilöiden tiedot sijoitetaan omaan tauluun ja rivit kytketään asiakkaaseen viiteavaimen (foreign key) avulla.
+
+![Yksi-moneen relaatio](https://github.com/VerneriL/Tietokannat/blob/main/docs/pics/3_Yksi-moneen-liitos.png)
+
+> Yhdella asiakkaalla on monta yhteyshenkilöä
+
+## Monta-moneen
+Monta-moneen-relaatio on kielletty. Se puretaan kahdeksi yksi-moneen-relaatioksi uuden taulun eli ns. välittävän käsitteen avulla.
+
+![Monta-moneen-relaatio](https://github.com/VerneriL/Tietokannat/blob/main/docs/pics/4_Monta-moneen-liitos.png)
