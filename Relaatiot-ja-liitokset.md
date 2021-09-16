@@ -36,3 +36,41 @@ Monta-moneen-relaatio on kielletty. Se puretaan kahdeksi yksi-moneen-relaatioksi
 Seuraavassa kuvassa on esimerkki relaation purkamisesta kahdeksi yksi-moneen relaatioksi:
 
 ![Relaation_purku](https://github.com/VerneriL/Tietokannat/blob/main/docs/pics/5_Valittava-kasite.png)
+
+# Liitokset
+Kun tietokannasta halutaan tehdä kyselyitä (query), on oikean tulosjoukon (result set) saamiseksi kerrottava, millä tavalla taulut liittyvät toisiinsa. Joissakin tietokannan hallintajärjestelmissä relaatioiden perusteella tehdään automaattisesti liitokset eri taulujen välille. Useimmissa tapauksissa ohjelmoija, joka kirjoittaa kyselyä, joutuu määrittelemään liitosehdot käsin vastaamaan käsitemallin relaatioita. Perusliitostyypit ilmenevät seuraavasta taulukosta:
+
+| Liitos | Käyttötarkoitus |
+|---|---|
+Sisäliitos (inner join) | tulosjoukkoon tulevat ne rivit molemmista tauluista, joissa hakukriteeri on sama.
+Ulkoliitos (outer join) | tulosjoukkoon tulee toisesta taulusta kaikki rivit ja toisesta ne, joissa hakukriteeri on sama.
+Luonnollinen liitos (natural join) | kuten sisäliitos, mutta kriteerejä ei tarvitse kirjoittaa.
+
+## Sisäliitos
+Yleisin ja tärkein taulujen välinen liitos. Tulosjoukkoon tulevat vain ne rivit, missä määriteltyjen sarakkeiden arvot ovat samat. Seuraavassa koodikatkelmassa on esimerkki vuokraustietokannasta:
+
+```sql
+-- Haetaan kaikki asiakkaat, joilla on vuokraus
+SELECT vuokraus.asiakasnumero, asiakas.yritys, asiakas.postitoimipaikka
+FROM vuokraus INNER JOIN asiakas ON vuokraus.asiakasnumero = asiakas.asiakasnumero
+```
+
+Tulosjoukkoon (result set) tulevat vain niiden asiakkaiden tiedot, joiden asiaksnumero löytyy vuokraus-taulusta.
+
+Samaan lopputulokseen pääsee myös perinteisiä ehtoja käyttämällä:
+
+```sql
+-- Haetaan kaikki asiakkaat, joilla on vuokraus
+SELECT vuokraus.asiakasnumero, asiakas.yritys, asiakas.postitoimipaikka
+FROM vuokraus, asiakas
+WHERE asiakas.asiakasnumero = vuokraus.asiakasnumero
+```
+
+## Ulkoliitokset
+Ulkoliitoksia on kolmea eri tyyppiä: vasen (left), oikea (right) ja täydellinen (full) ulkoliitos. SQLite tukee kuitenkin ainoastaan vasenta ulkoliitosta. Siinä ensin mainitusta (vasemmasta) taulusta saadaan kaikki rivit ja oikeasta taulusta ne rivit, joissa on sama tieto. Esim:
+
+```sql
+SELECT asiakas.asiakasnumero, asiakas.yritys, asiakas.postinumero, asiakas.postitoimipaikka, asiakas.laskutusosoite, yhteyshenkilo.etunimi, yhteyshenkilo.sukunimi 
+FROM asiakas LEFT OUTER JOIN yhteyshenkilo ON asiakas.asiakasnumero = yhteyshenkilo.asiakasnumero
+ORDER BY postitoimipaikka;
+```
