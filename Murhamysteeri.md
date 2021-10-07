@@ -90,3 +90,67 @@ SELECT drivers_license.id AS license, person.id AS person
 FROM drivers_license INNER JOIN person ON drivers_license.id = person.license_id
 WHERE plate_number LIKE '%H42W%' AND gender = 'male' AND person.id IN (28819, 67318);
 ```
+
+## Kuulustelujen yhdistäminen
+Kyselyt voidaan myös yhdistää, jolloin muodostuu kaksi sisäkkäistä alikyselyä (`SELECT`-lause listan `IN` sisällä)
+
+```sql
+SELECT name
+FROM person
+WHERE id IN
+  (SELECT person.id
+  FROM drivers_license INNER JOIN person ON drivers_license.id = person.license_id
+  WHERE plate_number LIKE '%H42W%' 
+  AND gender = 'male' 
+  AND person.id IN
+	  (Select person_id
+	   FROM get_fit_now_member
+	   WHERE membership_status = 'gold' AND id LIKE '48Z%')             
+  INTERSECT             
+  SELECT person_id
+  FROM  get_fit_now_check_in INNER JOIN get_fit_now_member ON membership_id = id
+  WHERE check_in_date = 20180109)
+```
+
+# Murhan tilaajan selvittäminen
+> Haetaan Jeremy Bowersin kuulustelupöytäkirja:
+> I was hired by a woman with a lot of money. I don't know her name but I know she's around 5'5" (65") or 5'7" (67"). She has red hair and she drives a Tesla Model S. I know that she attended the SQL Symphony Concert 3 times in December 2017.
+
+```sql
+SELECT *
+FROM interview
+WHERE person_id = 67318
+```
+
+> Selvitetään ajokorttitiedoista kuvaukseen sopivat henkilöt.
+
+```sql
+SELECT *
+FROM drivers_license
+WHERE hair_color = 'red' AND gender = 'female' AND car_make = 'Tesla' 
+AND car_model = 'Model S' AND height BETWEEN 65 AND 67;
+```
+
+> Selvitetään konserttitiedot facebook_event_checkin-taulun avulla
+
+> Kun molemmista kyselyistö tehdään joukko-opillinen leikkaus (intersection)
+
+```sql
+SELECT name
+FROM person
+WHERE id IN (SELECT person_id
+FROM facebook_event_checkin
+WHERE event_name = 'SQL Symphony Concert' AND date BETWEEN 20171201 AND 20171231
+GROUP BY person_id
+HAVING COUNT(person_id) = 3
+
+INTERSECT
+
+SELECT person.id
+FROM drivers_license INNER JOIN person ON drivers_license.id = person.license_id
+WHERE hair_color = 'red' AND gender = 'female' AND car_make = 'Tesla' 
+AND car_model = 'Model S' AND height BETWEEN 65 AND 67)
+```
+> Syyllinen on **Miranda Priestly**
+
+
