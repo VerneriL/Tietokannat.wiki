@@ -15,10 +15,49 @@ Tietokannan asennustiedot löytyvät [Microsoftin viralliselta lataussivulta](ht
 | Lokihakemisto | `C:\Program Files\Microsoft SQL Server\MSSQL15.SQLEXPRESS\MSSQL\Data` |
 | Varmistushakemisto | `C:\Program Files\Microsoft SQL Server\MSSQL15.SQLEXPRESS\MSSQL\Backup` |
 
-Tietokannan hallintajärjestelmälle annettiin oikeudet levynhuoltoon ja R-kieli poistettiin käytöstä. Filestream otettiin käyttöön ja sallittiin siihen liittyvät etäyhteydet. Muutoin käytettiin oletusasetuksia.
+Tietokannan hallintajärjestelmälle annettiin oikeudet levynhuoltoon ja R-kieli poistettiin käytöstä. `Filestream` otettiin käyttöön ja sallittiin siihen liittyvät etäyhteydet. Muutoin käytettiin oletusasetuksia.
+
+## SQL Server Configuration Manager
+Oletuksena SQL Server Express käyttää asetuksia, jotka on tarkoitettu paikalliselle tietokannalle. Jotta kolmannen osapuolen sovellukset voivat käyttää palvelimen tietokantoja on otettava käyttöön `TCP/IP` ja asetettava palvelin kuuntelemaan porttia `1433`.
+
+![SSCM Pääikkuna](https://github.com/VerneriL/Tietokannat/blob/main/docs/pics/SSConfigurationManager_1.png)
+
+SQL Server Service: uudelleen käynnistys
+SQL Server Network Configuration: Palvelimen käyttämät protokollat
+SQL Native Client 11.0 Configuration: Asiakasohjelmistojen protokollat
+Aktivoidaan kaikki protokollat palvelin- että asiakassovelluksiin.
+
+![TCP/IP Asetukset](https://github.com/VerneriL/Tietokannat/blob/main/docs/pics/SSCM_1.png)
+
+1. Mene protokolliin
+2. Valitse kaikkiin "enabled"
+3. TCP Dynamic Port tyhjäksi, TCP Port: `1433`
+Muutosten jälkeen SQL Server Service pitää käynnistää uudelleen.
 
 ## Palomuuri
 SQL Server instanssi tarvitsee liikenteen sallimisen sen käyttämään TCP-porttiin. Jokaisella instanssilla on oma portti. Ensimmäisen instanssin porttinumero on `1433` Windows Defender palomuuriin luotiin sääntö `SQL Server default instance`
+
+```
+Name                  : {BE9680C0-9E01-4079-A418-4BD543678437}
+DisplayName           : SQL Server default instance
+Description           : Avattiin TCP-yhteys porttiin 1433
+DisplayGroup          : 
+Group                 : 
+Enabled               : True
+Profile               : Private
+Platform              : {}
+Direction             : Inbound
+Action                : Allow
+EdgeTraversalPolicy   : Block
+LooseSourceMapping    : False
+LocalOnlyMapping      : False
+Owner                 : 
+PrimaryStatus         : OK
+Status                : The rule was parsed successfully from the store. (65536)
+EnforcementStatus     : NotApplicable
+PolicyStoreSource     : PersistentStore
+PolicyStoreSourceType : Local
+```
 
 # SQL Server Management Studio SSMS
 Graafinen hallintatyökalu asennettiin seuraavaan hakemistoon : `C:\Program Files (x86)\Microsoft SQL Server Management Studio 18`
