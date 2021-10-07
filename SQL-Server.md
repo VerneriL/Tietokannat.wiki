@@ -68,3 +68,16 @@ Sovelluskehitystä varten sallitaan tietokannan rakenteiden muuttaminen siten, e
 ![SQL Server  Management Studio Designer Options](https://github.com/VerneriL/Tietokannat/blob/main/docs/pics/Ssms_q2ip4gM21O.png)
 
 Poistetaan valinta kohdasta `Prevent saving changes that require table re-creation`
+
+# DBeaver
+Testidatan syöttämiseen käytetään DBeaver-sovellusta. Se on tarkoitettu monitoimittajaympäristöön ja käyttää `JDBC`-ajureita. Yhteyden muodostuksen yhteydessä se lataa ajurin, jos sitä ei ole aiemmin asennettu tietokoneeseen. Asetukset ilmenevät seuraavasta kuvasta:
+
+![DBeaver asetukset](https://github.com/VerneriL/Tietokannat/blob/main/docs/pics/dbeaverAsetukset.png)
+
+1. Palvelimen IP-osoite tai nimi: paikallisessa koneessa joko `127.0.0.1` tai `localhost`
+2. Palvelimen TCP-portti ` 1433`
+3. Tietokannan nimi `Vuokraus`
+4. Käyttäjän tunnistamistapa `Windows authentication`
+5. Näytetään kaikki nimiavaruudet (schema)
+
+Asetusten tekemisen jälkeen muistettava yhteyden toiminnan testaaminen `Test Connection`-painikkeella
